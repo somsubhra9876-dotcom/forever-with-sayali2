@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ec4899" />
+  <title>Forever With Sayali ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: linear-gradient(135deg, #4c0519 0%, #831843 48%, #3b0764 100%);
+      --pink: linear-gradient(90deg, #ec4899, #f43f5e, #a855f7);
+      --btn: linear-gradient(90deg, #ec4899, #f43f5e);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      max-width: 100vw; min-height: 100dvh; overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg); background-attachment: fixed; color: #fff; line-height: 1.5;
+    }
+    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+    .font-script { font-family: 'Dancing Script', cursive, Georgia, serif; }
+    .hidden { display: none !important; }
+    .glass {
+      background: rgba(255,255,255,0.12); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 20px 50px rgba(88,12,54,0.4); border-radius: 24px;
+    }
+    .glass-light {
+      background: rgba(255,245,249,0.93); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(244,114,182,0.4); box-shadow: 0 20px 45px rgba(157,23,77,0.28);
+      border-radius: 24px; color: #4c0519;
+    }
+    .text-glow { text-shadow: 0 0 24px rgba(244,114,182,0.85), 0 0 48px rgba(236,72,153,0.55); }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none; cursor: pointer;
+      color: #fff; font-weight: 700; font-size: 0.98rem; padding: 14px 26px; border-radius: 9999px;
+      background: var(--pink); box-shadow: 0 0 24px rgba(236,72,153,0.6), 0 10px 24px rgba(190,24,93,0.45);
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s; font-family: inherit;
+    }
+    .btn-primary:hover { transform: translateY(-2px) scale(1.03); }
+    .btn-primary:active { transform: scale(0.96); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+      color: #fff; font-weight: 600; font-size: 0.88rem; padding: 12px 20px; border-radius: 9999px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); font-family: inherit;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.24); }
+    .romantic-input {
+      width: 100%; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(244,114,182,0.45);
+      background: rgba(255,255,255,0.14); color: #fff; font-size: 1rem; outline: none; font-family: inherit;
+    }
+    .romantic-input::placeholder { color: rgba(255,228,240,0.65); }
+
+    /* Loading */
+    #loading-screen {
+      position: fixed; inset: 0; z-index: 999; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; background: var(--bg); padding: 24px; text-align: center; transition: opacity 0.5s, visibility 0.5s;
+    }
+    #loading-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-bar { width: 180px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.15); overflow: hidden; margin-top: 16px; }
+    .loader-fill { width: 50%; height: 100%; border-radius: 999px; background: linear-gradient(90deg,#f472b6,#fda4af,#c084fc); animation: slide 1.1s infinite ease-in-out; }
+
+    /* Ambient layers */
+    #ambient-hearts, #ambient-petals, #ambient-balloons { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+    #fireworks-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+    #explosion-layer { position: fixed; inset: 0; pointer-events: none; z-index: 950; display: flex; align-items: center; justify-content: center; }
+    .f-heart { position: absolute; bottom: -40px; animation: floatUp linear infinite; user-select: none; }
+    .f-petal { position: absolute; top: -40px; animation: fallDown linear infinite; user-select: none; }
+    .r-balloon { position: absolute; bottom: -100px; animation: floatUp linear infinite; user-select: none; }
+
+    /* Controls & Nav */
+    #music-toggle {
+      position: fixed; top: 14px; right: 14px; z-index: 60; display: flex; align-items: center; gap: 7px;
+      padding: 8px 14px; border-radius: 999px; color: #fff; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); backdrop-filter: blur(12px);
+    }
+    #admin-shortcut {
+      position: fixed; bottom: 16px; right: 16px; z-index: 60; width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.12); color: #fff; cursor: pointer; font-size: 16px;
+    }
+    #main-nav {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 50; width: 96%; max-width: 680px;
+      padding: 6px; border-radius: 999px; background: rgba(45,8,30,0.78); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.22); display: flex; gap: 4px; overflow-x: auto;
+    }
+    .nav-btn {
+      flex: 1; min-width: 44px; border: none; background: transparent; color: rgba(255,228,240,0.8);
+      padding: 8px 5px; border-radius: 999px; font-size: 10px; font-weight: 600; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: inherit;
+    }
+    .nav-btn.active { background: var(--btn); color: #fff; box-shadow: 0 4px 12px rgba(236,72,153,0.5); }
+    @media (min-width: 640px) { .nav-btn { flex-direction: row; font-size: 12px; gap: 5px; justify-content: center; } }
+
+    /* Sections */
+    main { position: relative; z-index: 10; width: 100%; }
+    .page { display: none; min-height: 100dvh; width: 100%; padding: 66px 16px 104px; animation: fadeIn 0.4s ease; }
+    .page.active { display: flex; flex-direction: column; align-items: center; }
+    .page-center { justify-content: center; }
+    .wrap-sm { width: 100%; max-width: 460px; margin: 0 auto; }
+    .wrap-md { width: 100%; max-width: 720px; margin: 0 auto; }
+    .wrap-lg { width: 100%; max-width: 1024px; margin: 0 auto; }
+
+    /* Gallery */
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; width: 100%; }
+    .polaroid {
+      background: rgba(255,255,255,0.96); color: #4c0519; border-radius: 16px; padding: 12px 12px 16px;
+      border: 3px solid #fce7f3; box-shadow: 0 18px 36px rgba(0,0,0,0.35); transition: transform 0.25s;
+    }
+    .polaroid:hover { transform: translateY(-5px); }
+    .polaroid-img { width: 100%; aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; background: #ffe4e6; cursor: pointer; }
+    .polaroid-img img { width: 100%; height: 100%; object-fit: cover; }
+    #lightbox {
+      position: fixed; inset: 0; z-index: 900; background: rgba(0,0,0,0.92); backdrop-filter: blur(8px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+    }
+    #lightbox img { max-width: 84vw; max-height: 70vh; object-fit: contain; border-radius: 14px; }
+
+    /* Envelope & Heart */
+    .envelope-btn {
+      position: relative; width: 280px; height: 185px; margin: 0 auto; border-radius: 18px;
+      background: linear-gradient(135deg,#fb7185,#ec4899,#be185d); border: 1px solid rgba(255,228,240,0.55);
+      box-shadow: 0 24px 55px rgba(236,72,153,0.55); cursor: pointer; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    .env-flap { position: absolute; top: 0; left: 0; right: 0; height: 105px; background: rgba(255,228,240,0.35); clip-path: polygon(0 0,50% 80%,100% 0); }
+    .wax-seal {
+      position: relative; z-index: 2; width: 62px; height: 62px; border-radius: 50%; background: #881337;
+      border: 2px solid #fde68a; display: flex; align-items: center; justify-content: center; font-size: 26px; animation: beat 1.5s infinite;
+    }
+    .big-heart {
+      width: 118px; height: 118px; border-radius: 50%; border: none; background: linear-gradient(135deg,#f43f5e,#ec4899,#d946ef);
+      color: #fff; font-size: 52px; cursor: pointer; box-shadow: 0 0 42px rgba(236,72,153,0.78); animation: beat 1.5s infinite;
+    }
+    .big-heart:active { transform: scale(0.9); }
+
+    /* Games */
+    .tab-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px; }
+    .tab-pill {
+      padding: 9px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.24);
+      background: rgba(255,255,255,0.12); color: #fce7f3; font-size: 0.8rem; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .tab-pill.active { background: var(--btn); color: #fff; border-color: transparent; }
+    .scratch-box {
+      position: relative; width: 100%; max-width: 420px; height: 195px; margin: 0 auto; border-radius: 18px; overflow: hidden;
+      background: linear-gradient(135deg,#fff1f2,#fce7f3); color: #881337; display: flex; align-items: center; justify-content: center;
+      padding: 18px; border: 2px solid #f9a8d4; user-select: none;
+    }
+    #scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; transition: opacity 0.6s; }
+    .wheel-wrap { position: relative; width: 256px; height: 256px; margin: 0 auto 18px; }
+    .wheel-pointer {
+      position: absolute; top: -11px; left: 50%; transform: translateX(-50%); z-index: 5; width: 0; height: 0;
+      border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 20px solid #fde047;
+    }
+    #wheel-spinner { width: 100%; height: 100%; border-radius: 50%; border: 4px solid #fbcfe8; overflow: hidden; transition: transform 4s cubic-bezier(0.15,0.85,0.25,1); }
+    .timeline-list { position: relative; padding-left: 26px; border-left: 2px solid rgba(244,114,182,0.55); text-align: left; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .timeline-item { position: relative; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 16px; padding: 13px 15px; }
+    .timeline-dot { position: absolute; left: -40px; top: 13px; width: 28px; height: 28px; border-radius: 50%; background: var(--btn); display: flex; align-items: center; justify-content: center; font-size: 13px; }
+    .candles-row { display: flex; gap: 16px; justify-content: center; margin-bottom: -4px; z-index: 2; position: relative; }
+    .candle-btn { background: none; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; padding: 4px; }
+    .flame { width: 13px; height: 19px; border-radius: 50%; background: radial-gradient(circle at 50% 70%,#fef08a 15%,#fb923c 65%,#ef4444 100%); box-shadow: 0 0 14px #fb923c; margin-bottom: 2px; animation: flicker 0.7s infinite alternate; }
+    .candle-stick { width: 11px; height: 38px; border-radius: 4px 4px 0 0; background: linear-gradient(#fef3c7,#fbcfe8); border: 1px solid #f9a8d4; }
+    .cake-icing { width: 204px; height: 34px; border-radius: 16px 16px 0 0; background: #fbcfe8; border-bottom: 4px solid #f472b6; margin: 0 auto; }
+    .cake-base { width: 232px; height: 60px; border-radius: 8px 8px 18px 18px; background: linear-gradient(90deg,#ec4899,#f43f5e,#ec4899); margin: 0 auto; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 28px rgba(0,0,0,0.35); }
+
+    /* Page 7 */
+    .bed-callout { margin: 20px 0; padding: 20px 14px; border-radius: 20px; background: linear-gradient(90deg,rgba(236,72,153,0.28),rgba(244,63,94,0.32),rgba(168,85,247,0.28)); border: 1px solid rgba(249,168,212,0.5); }
+    .bed-glow { font-size: clamp(1.7rem, 6vw, 2.9rem); font-weight: 800; letter-spacing: 2px; text-shadow: 0 0 24px #f472b6, 0 0 48px #ec4899; animation: beat 1.8s infinite; }
+    .bounce-arrow { margin: 16px auto 0; width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(#f472b6,#f43f5e); display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 0 22px rgba(244,114,182,0.85); animation: bounceDown 1.1s infinite; }
+
+    /* Admin */
+    #admin-view { min-height: 100dvh; background: #020617; color: #f8fafc; padding: 24px 16px 60px; }
+    .admin-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 18px; padding: 18px; margin-bottom: 16px; }
+    .admin-input, .admin-textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 0.88rem; font-family: inherit; margin-top: 6px; }
+    .admin-label { display: block; font-size: 0.76rem; font-weight: 600; color: #94a3b8; margin-top: 12px; }
+
+    @keyframes beat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.09)} }
+    @keyframes slide { 0%{transform:translateX(-110%)} 100%{transform:translateX(220%)} }
+    @keyframes floatUp { 0%{transform:translateY(0) translateX(0)} 50%{transform:translateY(-55vh) translateX(16px)} 100%{transform:translateY(-120vh) translateX(-14px)} }
+    @keyframes fallDown { 0%{transform:translateY(0) rotate(0)} 50%{transform:translateY(55vh) translateX(24px) rotate(180deg)} 100%{transform:translateY(115vh) translateX(-16px) rotate(360deg)} }
+    @keyframes flicker { 0%{transform:scale(1) rotate(-2deg)} 100%{transform:scale(1.15) rotate(3deg)} }
+    @keyframes bounceDown { 0%,100%{transform:translateY(0)} 50%{transform:translateY(11px)} }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+  </style>
+</head>
+<body>
+
+  <div id="loading-screen">
+    <div style="font-size:54px;animation:beat 1.2s infinite;margin-bottom:10px;">❤️</div>
+    <div class="font-script" style="font-size:2rem;color:#fbcfe8;">✨ Forever With Sayali ✨</div>
+    <p style="font-size:0.86rem;color:rgba(255,228,240,0.8);margin-top:6px;">Wrapping your birthday surprise with love...</p>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+
+  <div id="ambient-hearts" aria-hidden="true"></div>
+  <div id="ambient-petals" aria-hidden="true"></div>
+  <div id="ambient-balloons" class="hidden" aria-hidden="true"></div>
+  <canvas id="fireworks-canvas" class="hidden" aria-hidden="true"></canvas>
+  <div id="explosion-layer" aria-hidden="true"></div>
+
+  <button id="music-toggle" class="hidden" aria-label="Toggle music">
+    <span id="music-icon">▶️</span><span id="music-label">Play Music</span><span>🎵</span>
+  </button>
+  <button id="admin-shortcut" title="Creator Admin Panel" aria-label="Open Admin Panel">⚙️</button>
+
+  <main id="experience-view">
+    <!-- PAGE 1 -->
+    <section id="page-password" class="page page-center active">
+      <div class="wrap-sm glass" style="padding:34px 24px;text-align:center;">
+        <div style="width:62px;height:62px;margin:0 auto 16px;border-radius:50%;background:var(--btn);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 0 28px rgba(236,72,153,0.65);animation:beat 2s infinite;">🔐</div>
+        <div style="display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,0.12);color:#fbcfe8;font-size:12px;font-weight:600;margin-bottom:14px;">✨ Forever With Sayali ❤️</div>
+        <h1 class="font-serif" style="font-size:clamp(1.45rem,5vw,1.95rem);margin-bottom:22px;">Someone special has prepared a surprise for you... ❤️</h1>
+        <form id="password-form" style="display:flex;flex-direction:column;gap:14px;">
+          <input id="password-input" type="password" inputmode="numeric" autocomplete="off" class="romantic-input" style="text-align:center;letter-spacing:0.35em;font-weight:700;" placeholder="Enter magic password..." />
+          <p id="password-error" class="hidden" style="font-size:0.88rem;color:#fecdd3;background:rgba(244,63,94,0.28);border:1px solid rgba(253,164,175,0.4);border-radius:12px;padding:10px;"></p>
+          <button id="unlock-btn" type="submit" class="btn-primary" style="width:100%;">❤️ UNLOCK SURPRISE</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section id="page-welcome" class="page page-center">
+      <div class="wrap-md glass" style="padding:32px 22px;text-align:center;">
+        <div style="width:128px;height:128px;margin:0 auto 12px;animation:beat 2.8s infinite;">
+          <svg viewBox="0 0 160 160" width="100%" height="100%">
+            <ellipse cx="80" cy="138" rx="64" ry="12" fill="#fce7f3" fill-opacity="0.9"/>
+            <rect x="30" y="94" width="100" height="40" rx="12" fill="#ec4899"/>
+            <path d="M30 104 Q47 116 64 104 T98 104 T130 104" stroke="#fbcfe8" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <rect x="46" y="60" width="68" height="36" rx="10" fill="#f472b6"/>
+            <path d="M46 68 Q58 78 70 68 T94 68 T114 68" stroke="#fff1f2" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <rect x="59" y="36" width="6" height="24" rx="2" fill="#fef08a"/><rect x="77" y="36" width="6" height="24" rx="2" fill="#fef08a"/><rect x="95" y="36" width="6" height="24" rx="2" fill="#fef08a"/>
+            <ellipse cx="62" cy="29" rx="4.5" ry="7" fill="#fb923c"/><ellipse cx="80" cy="29" rx="4.5" ry="7" fill="#fb923c"/><ellipse cx="98" cy="29" rx="4.5" ry="7" fill="#fb923c"/>
+          </svg>
+        </div>
+        <h1 id="welcome-heading-el" class="font-serif text-glow" style="font-size:clamp(1.85rem,5.5vw,2.9rem);line-height:1.2;margin-bottom:14px;"></h1>
+        <p id="welcome-subtitle-el" style="font-size:clamp(1rem,3vw,1.15rem);color:rgba(255,235,245,0.92);max-width:540px;margin:0 auto 26px;"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+          <button id="start-surprise-btn" class="btn-primary">START YOUR SURPRISE ❤️ ➜</button>
+          <button id="welcome-music-btn" class="btn-secondary">🎵 Play / Pause Music</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section id="page-memories" class="page">
+      <div class="wrap-lg" style="text-align:center;">
+        <span style="display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,0.14);color:#fbcfe8;font-size:12px;font-weight:600;margin-bottom:10px;">📸 Our Beautiful Memories</span>
+        <h2 class="font-serif text-glow" style="font-size:clamp(1.5rem,4.5vw,2.35rem);margin-bottom:22px;">Every Picture Has A Story, And Every Story Has YOU ❤️</h2>
+        <div class="glass" style="padding:16px;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;flex:1;min-width:220px;">
+            <input id="photo-caption-input" type="text" class="romantic-input" style="flex:1;min-width:170px;padding:11px 14px;" placeholder="Write a sweet caption before uploading..." />
+            <label class="btn-primary" style="padding:11px 18px;font-size:0.88rem;">➕ Upload Photos<input id="photo-upload-input" type="file" accept="image/*" multiple class="hidden" /></label>
+          </div>
+          <button id="slideshow-toggle-btn" class="btn-secondary hidden">▶️ Auto Slideshow</button>
+        </div>
+        <div id="slideshow-box" class="glass hidden" style="padding:14px;margin-bottom:22px;">
+          <div style="position:relative;width:100%;max-height:380px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;">
+            <img id="slideshow-img" src="" alt="Slideshow" style="max-width:100%;max-height:100%;object-fit:contain;" />
+            <div style="position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(0,0,0,0.82));padding:12px;">
+              <p id="slideshow-caption" class="font-script" style="font-size:1.55rem;color:#fbcfe8;"></p>
+            </div>
+          </div>
+        </div>
+        <div id="memories-grid" class="photo-grid"></div>
+        <div id="memories-empty" class="glass hidden" style="padding:32px 20px;max-width:460px;margin:0 auto;">
+          <div style="font-size:40px;margin-bottom:8px;">📷</div>
+          <h3 class="font-serif" style="font-size:1.3rem;margin-bottom:6px;">No Memories Added Yet 💕</h3>
+          <p style="font-size:0.88rem;color:rgba(255,228,240,0.82);">Tap "Upload Photos" above to add your favourite moments. Your uploaded memories are shared online across your devices. ❤️</p>
+        </div>
+        <div style="margin-top:28px;"><button class="btn-primary" onclick="goToPage('letter')">Read My Love Letter 💌</button></div>
+      </div>
+    </section>
+
+    <!-- PAGE 4 -->
+    <section id="page-letter" class="page page-center">
+      <div class="wrap-md" style="text-align:center;">
+        <div id="envelope-view">
+          <p style="text-transform:uppercase;letter-spacing:2px;font-size:0.82rem;color:#fbcfe8;font-weight:600;margin-bottom:16px;">Tap the envelope to open 💌</p>
+          <button id="open-envelope-btn" class="envelope-btn" aria-label="Open envelope">
+            <div class="env-flap"></div><div class="wax-seal">❤️</div>
+            <span style="position:absolute;bottom:12px;font-size:13px;color:#ffe4e6;font-weight:600;">For Sayali ❤️</span>
+          </button>
+        </div>
+        <div id="letter-view" class="glass-light hidden" style="padding:26px 22px;text-align:left;">
+          <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #fecdd3;padding-bottom:12px;margin-bottom:16px;">
+            <h2 id="letter-heading-el" class="font-serif" style="font-size:clamp(1.3rem,4vw,1.85rem);color:#881337;"></h2><span>✨</span>
+          </div>
+          <div id="letter-body-el" style="white-space:pre-line;font-size:0.96rem;line-height:1.75;min-height:220px;color:#4c0519;"></div>
+          <div style="margin-top:22px;padding-top:14px;border-top:1px solid #fecdd3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <button id="letter-replay-btn" style="background:none;border:none;color:#be123c;font-weight:700;font-size:0.84rem;cursor:pointer;text-decoration:underline;">Show Full / Replay</button>
+            <button class="btn-primary" onclick="goToPage('reasons')">Reasons I Love You 💗</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5 -->
+    <section id="page-reasons" class="page page-center">
+      <div class="wrap-md glass" style="padding:30px 20px;text-align:center;">
+        <h2 class="font-serif" style="font-size:clamp(1.55rem,5vw,2.25rem);margin-bottom:6px;">Reasons Why I Love You 💗</h2>
+        <p id="reasons-count-el" style="font-size:0.86rem;color:rgba(255,228,240,0.82);margin-bottom:24px;"></p>
+        <button id="reveal-reason-btn" class="big-heart" aria-label="Reveal reason">❤️</button>
+        <div id="reason-display-box" style="min-height:110px;display:flex;align-items:center;justify-content:center;margin-top:22px;">
+          <p style="font-style:italic;color:rgba(255,228,240,0.78);">Click the glowing heart above, Sayali... 💕</p>
+        </div>
+        <div style="margin-top:24px;"><button class="btn-primary" onclick="goToPage('surprises')">Play Love Surprises 🎁</button></div>
+      </div>
+    </section>
+
+    <!-- PAGE 6 -->
+    <section id="page-surprises" class="page">
+      <div class="wrap-lg" style="text-align:center;">
+        <h2 class="font-serif text-glow" style="font-size:clamp(1.55rem,5vw,2.3rem);margin-bottom:18px;">Five Little Surprises For You 🎁</h2>
+        <div class="tab-pills">
+          <button class="tab-pill active" data-tab="scratch">1. Scratch Card</button>
+          <button class="tab-pill" data-tab="wheel">2. Spin Wheel</button>
+          <button class="tab-pill" data-tab="secret">3. Secret Note</button>
+          <button class="tab-pill" data-tab="timeline">4. Love Story</button>
+          <button class="tab-pill" data-tab="cake">5. Birthday Cake</button>
+        </div>
+        <div class="wrap-md glass" style="padding:24px 18px;">
+          <div id="act-scratch" class="activity-pane">
+            <h3 class="font-serif" style="font-size:1.45rem;margin-bottom:6px;">Romantic Scratch Card ✨</h3>
+            <p style="font-size:0.85rem;color:rgba(255,228,240,0.8);margin-bottom:16px;">Rub the glowing card below with your finger or mouse!</p>
+            <div class="scratch-box"><p id="scratch-message-el" class="font-serif" style="font-size:1.1rem;font-weight:700;"></p><canvas id="scratch-canvas" width="420" height="195"></canvas></div>
+            <button id="reset-scratch-btn" style="margin-top:12px;background:none;border:none;color:#fbcfe8;text-decoration:underline;font-size:0.82rem;cursor:pointer;">Reset Scratch Card</button>
+          </div>
+          <div id="act-wheel" class="activity-pane hidden">
+            <h3 class="font-serif" style="font-size:1.45rem;margin-bottom:6px;">Spin The Love Wheel 🎡</h3>
+            <p style="font-size:0.85rem;color:rgba(255,228,240,0.8);margin-bottom:16px;">Spin to win a romantic promise from me today!</p>
+            <div class="wheel-wrap"><div class="wheel-pointer"></div><div id="wheel-spinner"></div></div>
+            <button id="spin-wheel-btn" class="btn-primary">SPIN THE WHEEL 🎯</button>
+            <div id="wheel-result" class="hidden" style="margin-top:16px;padding:12px;border-radius:14px;background:rgba(255,255,255,0.14);border:1px solid rgba(253,224,71,0.5);color:#fef08a;font-weight:700;"></div>
+          </div>
+          <div id="act-secret" class="activity-pane hidden">
+            <h3 class="font-serif" style="font-size:1.45rem;margin-bottom:6px;">Tap For A Secret Message 💌</h3>
+            <p style="font-size:0.85rem;color:rgba(255,228,240,0.8);margin-bottom:18px;">Click the glowing heart to reveal what's tucked inside.</p>
+            <button id="secret-heart-btn" class="big-heart" style="width:98px;height:98px;font-size:42px;">❤️</button>
+            <div id="secret-msg-box" class="hidden" style="margin-top:18px;padding:16px;border-radius:16px;background:rgba(255,255,255,0.14);border:1px solid rgba(249,168,212,0.45);">
+              <p id="secret-msg-text" class="font-serif" style="font-size:1.1rem;"></p>
+            </div>
+          </div>
+          <div id="act-timeline" class="activity-pane hidden">
+            <h3 class="font-serif" style="font-size:1.45rem;margin-bottom:6px;">Our Love Story 💞</h3>
+            <p style="font-size:0.85rem;color:rgba(255,228,240,0.8);margin-bottom:18px;">Every chapter with you is my favourite.</p>
+            <div id="timeline-container" class="timeline-list"></div>
+          </div>
+          <div id="act-cake" class="activity-pane hidden">
+            <h3 class="font-serif" style="font-size:1.45rem;margin-bottom:6px;">Make A Birthday Wish 🎂</h3>
+            <p id="cake-status-text" style="font-size:0.85rem;color:rgba(255,228,240,0.85);margin-bottom:14px;">Blow into your microphone OR tap the candles to blow them out!</p>
+            <div style="margin:14px auto 20px;">
+              <div id="cake-candles-row" class="candles-row"></div>
+              <div class="cake-icing"></div>
+              <div class="cake-base"><span class="font-script" style="font-size:1.4rem;color:#fff;">Happy Birthday Sayali</span></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+              <button id="mic-blow-btn" class="btn-secondary">🎤 Blow With Microphone</button>
+              <button id="tap-blow-btn" class="btn-primary" style="padding:11px 18px;font-size:0.88rem;">Tap To Blow All Candles 💨</button>
+              <button id="relight-btn" class="btn-secondary hidden">🔥 Relight Candles</button>
+            </div>
+            <p id="mic-error-text" style="font-size:0.78rem;color:#fecdd3;margin-top:10px;"></p>
+          </div>
+        </div>
+        <div style="margin-top:26px;"><button class="btn-primary" onclick="goToPage('last-surprise')">Wait... There's One Last Surprise 👀🎁</button></div>
+      </div>
+    </section>
+
+    <!-- PAGE 7 -->
+    <section id="page-last-surprise" class="page page-center">
+      <div class="wrap-md glass" style="padding:30px 20px;text-align:center;">
+        <span style="display:inline-block;padding:6px 15px;border-radius:999px;background:rgba(244,63,94,0.3);border:1px solid rgba(249,168,212,0.45);color:#fbcfe8;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px;">✨ One Last Surprise</span>
+        <div id="last-surprise-lines" style="display:flex;flex-direction:column;gap:11px;margin-bottom:16px;"></div>
+        <div id="bed-callout-box" class="bed-callout hidden">
+          <div id="bed-highlight-text" class="bed-glow">LOOK UNDER THE BED</div>
+          <div class="bounce-arrow">⬇️</div>
+        </div>
+        <div style="margin-top:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+          <button id="reveal-all-last-btn" class="btn-secondary" style="font-size:0.82rem;">Reveal All Now</button>
+          <button id="to-final-btn" class="btn-primary hidden" onclick="goToPage('final')">Continue To Final Message ❤️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 8 -->
+    <section id="page-final" class="page page-center">
+      <div class="wrap-md glass" style="padding:34px 22px;text-align:center;">
+        <div style="width:64px;height:64px;margin:0 auto 20px;border-radius:50%;background:linear-gradient(135deg,#ef4444,#ec4899);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 0 38px rgba(239,68,68,0.8);animation:beat 1.8s infinite;">❤️</div>
+        <div id="final-message-paragraphs" style="display:flex;flex-direction:column;gap:16px;"></div>
+        <div style="margin-top:30px;"><button class="btn-secondary" onclick="goToPage('welcome')">🔄 Replay From Beginning ❤️</button></div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="main-nav" class="hidden" aria-label="Page navigation">
+    <button class="nav-btn active" data-page="welcome"><span>🏠</span><span>Home</span></button>
+    <button class="nav-btn" data-page="memories"><span>📸</span><span>Memories</span></button>
+    <button class="nav-btn" data-page="letter"><span>💌</span><span>Letter</span></button>
+    <button class="nav-btn" data-page="reasons"><span>💗</span><span>Reasons</span></button>
+    <button class="nav-btn" data-page="surprises"><span>🎁</span><span>Games</span></button>
+    <button class="nav-btn" data-page="last-surprise"><span>👀</span><span>Surprise</span></button>
+    <button class="nav-btn" data-page="final"><span>💍</span><span>Forever</span></button>
+  </nav>
+
+  <div id="lightbox" class="hidden">
+    <button id="lightbox-close" style="position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,0.2);color:#fff;font-size:18px;cursor:pointer;">✕</button>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button id="lightbox-prev" style="width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,0.2);color:#fff;font-size:20px;cursor:pointer;">‹</button>
+      <img id="lightbox-img" src="" alt="Fullscreen memory" />
+      <button id="lightbox-next" style="width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,0.2);color:#fff;font-size:20px;cursor:pointer;">›</button>
+    </div>
+    <p id="lightbox-caption" class="font-script" style="font-size:1.7rem;color:#fbcfe8;margin-top:12px;text-align:center;"></p>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div id="admin-view" class="hidden">
+    <div style="max-width:880px;margin:0 auto;">
+      <div id="admin-auth-box" class="admin-card" style="max-width:420px;margin:36px auto;">
+        <h2 id="admin-auth-title" style="font-size:1.35rem;margin-bottom:8px;">Admin Panel Login</h2>
+        <p id="admin-auth-desc" style="font-size:0.84rem;color:#94a3b8;margin-bottom:14px;"></p>
+        <form id="admin-auth-form">
+          <input id="admin-pass-input" type="password" class="admin-input" placeholder="Enter admin passphrase" />
+          <input id="admin-pass-confirm" type="password" class="admin-input hidden" placeholder="Confirm passphrase" />
+          <p id="admin-auth-err" style="color:#fb7185;font-size:0.8rem;margin-top:8px;"></p>
+          <button type="submit" class="btn-primary" style="width:100%;margin-top:14px;border-radius:12px;">Unlock Admin</button>
+        </form>
+        <p style="margin-top:12px;font-size:0.74rem;color:#fbbf24;background:rgba(245,158,11,0.12);padding:10px;border-radius:10px;">Security Note: Frontend password checks protect casual browsing only and are not strong server security. No admin password is hardcoded in this file.</p>
+        <button id="exit-admin-auth" class="btn-secondary" style="width:100%;margin-top:10px;border-radius:12px;">← Back to Website</button>
+      </div>
+
+      <div id="admin-dashboard" class="hidden">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid #1e293b;">
+          <div><h1 style="font-size:1.4rem;">Forever With Sayali — Admin</h1><p style="font-size:0.76rem;color:#94a3b8;">Shared online photos + local settings/audio</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="admin-preview-btn" class="btn-secondary" style="border-radius:10px;">👁️ Preview Website</button>
+            <button id="admin-save-btn" class="btn-primary" style="border-radius:10px;padding:10px 18px;">💾 Save All Changes</button>
+          </div>
+        </div>
+        <div id="admin-toast" class="hidden" style="margin-bottom:14px;padding:11px 14px;border-radius:10px;background:rgba(16,185,129,0.2);border:1px solid #10b981;color:#a7f3d0;font-size:0.86rem;"></div>
+
+        <div class="admin-card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+            <h2 style="font-size:1.05rem;">📸 Photos & Captions</h2>
+            <label class="btn-primary" style="padding:8px 15px;font-size:0.82rem;border-radius:10px;">⬆️ Upload Photos<input id="admin-photo-upload" type="file" accept="image/*" multiple class="hidden" /></label>
+          </div>
+          <div id="admin-photos-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;"></div>
+        </div>
+
+        <div class="admin-card">
+          <h2 style="font-size:1.05rem;">💌 Passwords, Letter & Messages</h2>
+          <label class="admin-label">Website Entry Password (Default: 0701)</label><input id="adm-site-pass" type="text" class="admin-input" />
+          <label class="admin-label">Page 2 Birthday Heading</label><input id="adm-welcome-head" type="text" class="admin-input" />
+          <label class="admin-label">Page 2 Welcome Subtitle</label><textarea id="adm-welcome-sub" rows="2" class="admin-textarea"></textarea>
+          <label class="admin-label">Love Letter Heading</label><input id="adm-letter-head" type="text" class="admin-input" />
+          <label class="admin-label">Love Letter Body</label><textarea id="adm-letter-body" rows="6" class="admin-textarea"></textarea>
+          <label class="admin-label">Page 7: One Last Surprise Message</label><textarea id="adm-last-msg" rows="6" class="admin-textarea"></textarea>
+          <label class="admin-label">Page 8: Final Love Message</label><textarea id="adm-final-msg" rows="5" class="admin-textarea"></textarea>
+        </div>
+
+        <div class="admin-card">
+          <h2 style="font-size:1.05rem;">💗 Reasons, Surprises & Timeline</h2>
+          <label class="admin-label">Reasons Why I Love You (one per line)</label><textarea id="adm-reasons" rows="5" class="admin-textarea"></textarea>
+          <label class="admin-label">Scratch Card Message</label><input id="adm-scratch" type="text" class="admin-input" />
+          <label class="admin-label">Secret Heart Message</label><input id="adm-secret" type="text" class="admin-input" />
+          <label class="admin-label">Spin Wheel Options (one per line)</label><textarea id="adm-wheel" rows="4" class="admin-textarea"></textarea>
+          <label class="admin-label">Relationship Timeline (JSON array of {emoji, date, title, description})</label><textarea id="adm-timeline" rows="6" class="admin-textarea"></textarea>
+        </div>
+
+        <div class="admin-card">
+          <h2 style="font-size:1.05rem;">🎵 Background Music & Backup</h2>
+          <p id="adm-audio-status" style="font-size:0.8rem;color:#94a3b8;margin:8px 0;"></p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+            <label class="btn-primary" style="padding:8px 14px;font-size:0.82rem;border-radius:10px;">🎵 Upload MP3/Audio<input id="adm-audio-upload" type="file" accept="audio/*" class="hidden" /></label>
+            <button id="adm-audio-reset" class="btn-secondary" style="border-radius:10px;padding:8px 14px;font-size:0.82rem;">Use Default Melody</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+            <button id="adm-export-btn" class="btn-secondary" style="border-radius:10px;background:#059669;border:none;">⬇️ Export Backup (.json)</button>
+            <label class="btn-secondary" style="border-radius:10px;">⬆️ Import Backup (.json)<input id="adm-import-input" type="file" accept="application/json" class="hidden" /></label>
+          </div>
+          <label class="admin-label">Change Admin Passphrase</label>
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <input id="adm-new-pass" type="password" class="admin-input" style="margin-top:0;" placeholder="New passphrase (min 4 chars)" />
+            <button id="adm-update-pass-btn" class="btn-secondary" style="border-radius:10px;white-space:nowrap;">Update</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG_KEY = 'fws_html_config_v1';
+    const ADMIN_HASH_KEY = 'fws_html_admin_hash_v1';
+    const DB_NAME = 'ForeverWithSayaliSingleDB';
+
+
+    // Shared online photo storage (Cloudinary + Supabase)
+    const CLOUDINARY_CLOUD_NAME = 't6le4oag';
+    const CLOUDINARY_UPLOAD_PRESET = 'Sayali photo';
+    const SUPABASE_URL = 'https://wrzyvztzzjjyykqhohxl.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indyenl2enR6empqeXlrcWhvaHhsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0ODE4NDQsImV4cCI6MjExNDA1Nzg0NH0.JlbBLt7pYImBJlZuWXkF5QXwM5lXwOGX_zxlyeD6XlI';
+    const supabaseHeaders = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` };
+
+    async function getSharedPhotos() {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/photos?select=id,image_url,caption,created_at&order=created_at.asc`, { headers: supabaseHeaders });
+      if (!r.ok) throw new Error(`Could not load shared photos (${r.status}).`);
+      const rows = await r.json();
+      return rows.map(p => ({ id: p.id, dataUrl: p.image_url, caption: p.caption || 'A beautiful memory ❤️', createdAt: Date.parse(p.created_at) || Date.now() }));
+    }
+
+    async function uploadSharedPhoto(file, caption) {
+      const form = new FormData();
+      form.append('file', file);
+      form.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+      form.append('folder', 'forever_with_sayali');
+      const up = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, { method: 'POST', body: form });
+      const cloud = await up.json();
+      if (!up.ok || !cloud.secure_url) throw new Error(cloud.error?.message || 'Cloudinary upload failed. Check the cloud name and unsigned preset.');
+      const saved = await fetch(`${SUPABASE_URL}/rest/v1/photos`, {
+        method: 'POST',
+        headers: { ...supabaseHeaders, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+        body: JSON.stringify({ image_url: cloud.secure_url, public_id: cloud.public_id, caption })
+      });
+      if (!saved.ok) {
+        const detail = await saved.text();
+        throw new Error(`Photo uploaded but its link could not be saved in Supabase (${saved.status}): ${detail}`);
+      }
+    }
+
+    const DEFAULT_CONFIG = {
+      websitePassword: '0701',
+      welcomeHeading: 'HAPPY BIRTHDAY, MY LOVE SAYALI! ❤️',
+      welcomeSubtitle: 'Today is all about you, my princess. I have prepared something special just for you. ❤️',
+      loveLetterHeading: 'To My Favourite Person, Sayali ❤️',
+      loveLetterBody: `My Dearest Sayali,\n\nHappy Birthday to the girl who makes my whole world brighter just by being in it.\n\nFrom the little conversations that turn into endless laughter, to the quiet moments where simply knowing you are mine brings peace to my heart — every single memory with you is something I treasure deeply.\n\nYou are not just my love; you are my best friend, my safe place, and the sweetest blessing life has ever given me. On your birthday, I wish for every dream in your heart to come true, and I promise to stand beside you cheering you on through every season.\n\nThank you for your warmth, your kindness, your gorgeous smile, and for loving me the way you do.\n\nAlways & Forever Yours ❤️`,
+      reasons: [
+        'Because your smile makes my day.',
+        'Because you make my life beautiful.',
+        'Because you are my happiness.',
+        'Because every moment with you is special.',
+        'Because I want you in my future.'
+      ],
+      scratchCardMessage: 'Surprise Coupon Unlocked! 🎟️💖 Good for unlimited warm hugs, late-night talks & a special date planned just for you! ❤️',
+      wheelOptions: ['100 Warm Hugs 🤗', 'Romantic Dinner Date 🍝', 'Forehead Kisses 😘', 'Movie Night 🎬', 'Ice Cream Treat 🍨', 'Hand-in-Hand Walk 🌙'],
+      secretHeartMessage: 'No matter how busy life gets, Sayali, you will always be my first thought in the morning and my favourite prayer at night. ❤️✨',
+      timeline: [
+        { emoji: '💫', date: 'The Beginning ✨', title: 'When Our Paths Crossed', description: 'The moment everything quietly changed and my favourite story began.' },
+        { emoji: '🌸', date: 'First Laugh 💕', title: 'Falling For Your Smile', description: 'I realized talking to you was the best part of every single day.' },
+        { emoji: '💖', date: 'Special Memories 📸', title: 'Growing Closer Together', description: 'Every little adventure with you turned into a treasure I hold close.' },
+        { emoji: '💍', date: 'Today & Always 🎂', title: 'Celebrating Your Birthday', description: 'Here is to this birthday and a lifetime more together, Sayali.' }
+      ],
+      lastSurpriseMessage: `WAIT, MY LOVE! 🥹❤️\n\nDid you really think this was the end?\n\nI have one more special surprise waiting for you!\n\nNow, slowly look down... 👀\n\nYES, UNDER THE BED! 🎁💝\n\nGo and check what's waiting for you.\n\nI hope this little surprise brings the biggest smile to your face.\n\nHAPPY BIRTHDAY, MY PRINCESS!\n\nI LOVE YOU ENDLESSLY! ❤️`,
+      finalMessageBody: `Sayali, you are my favourite person, my happiest memory and my most beautiful blessing.\n\nI don't know what the future holds, but I know one thing: I want to create countless beautiful memories with you.\n\nThank you for being in my life.\n\nHappy Birthday, My Love! ❤️\n\nFOREVER YOURS. 💍`
+    };
+
+    let appConfig = loadConfig();
+    let photos = [];
+    let customAudio = null;
+    let unlocked = false;
+    let currentPage = 'password';
+    let slideshowTimer = null;
+    let slideIndex = 0;
+    let lightboxIdx = 0;
+    let reasonIdx = -1;
+    let letterTimer = null;
+    let lastSurpriseTimer = null;
+    let candlesLit = [true, true, true, true, true];
+    let micStream = null;
+    let micRaf = 0;
+
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(CONFIG_KEY);
+        if (!raw) return structuredClone(DEFAULT_CONFIG);
+        return { ...structuredClone(DEFAULT_CONFIG), ...JSON.parse(raw) };
+      } catch { return structuredClone(DEFAULT_CONFIG); }
+    }
+    function saveConfig(cfg) { localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg)); }
+
+    /* IndexedDB */
+    function openDB() {
+      return new Promise((res, rej) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos', { keyPath: 'id' });
+          if (!db.objectStoreNames.contains('audio')) db.createObjectStore('audio', { keyPath: 'id' });
+        };
+        req.onsuccess = () => res(req.result);
+        req.onerror = () => rej(req.error);
+      });
+    }
+    async function dbGetAllPhotos() {
+      try {
+        const db = await openDB();
+        return await new Promise((res) => {
+          const r = db.transaction('photos', 'readonly').objectStore('photos').getAll();
+          r.onsuccess = () => res((r.result || []).sort((a, b) => a.createdAt - b.createdAt));
+          r.onerror = () => res([]);
+        });
+      } catch { return []; }
+    }
+    async function dbPutPhoto(p) {
+      const db = await openDB();
+      return new Promise((res, rej) => {
+        const tx = db.transaction('photos', 'readwrite');
+        tx.objectStore('photos').put(p);
+        tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+      });
+    }
+    async function dbDeletePhoto(id) {
+      const db = await openDB();
+      return new Promise((res) => {
+        const tx = db.transaction('photos', 'readwrite');
+        tx.objectStore('photos').delete(id);
+        tx.oncomplete = res;
+      });
+    }
+    async function dbClearPhotos() {
+      const db = await openDB();
+      return new Promise((res) => {
+        const tx = db.transaction('photos', 'readwrite');
+        tx.objectStore('photos').clear();
+        tx.oncomplete = res;
+      });
+    }
+    async function dbGetAudio() {
+      try {
+        const db = await openDB();
+        return await new Promise((res) => {
+          const r = db.transaction('audio', 'readonly').objectStore('audio').get('bg');
+          r.onsuccess = () => res(r.result || null);
+          r.onerror = () => res(null);
+        });
+      } catch { return null; }
+    }
+    async function dbSaveAudio(track) {
+      const db = await openDB();
+      return new Promise((res) => {
+        const tx = db.transaction('audio', 'readwrite');
+        tx.objectStore('audio').put({ ...track, id: 'bg' });
+        tx.oncomplete = res;
+      });
+    }
+    async function dbDeleteAudio() {
+      const db = await openDB();
+      return new Promise((res) => {
+        const tx = db.transaction('audio', 'readwrite');
+        tx.objectStore('audio').delete('bg');
+        tx.oncomplete = res;
+      });
+    }
+
+    function compressImage(file) {
+      return new Promise((res, rej) => {
+        const rd = new FileReader();
+        rd.onerror = rej;
+        rd.onload = () => {
+          const img = new Image();
+          img.onerror = rej;
+          img.onload = () => {
+            let w = img.width, h = img.height, max = 1280;
+            if (w > max || h > max) {
+              if (w > h) { h = Math.round(h * max / w); w = max; }
+              else { w = Math.round(w * max / h); h = max; }
+            }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            res(c.toDataURL('image/jpeg', 0.84));
+          };
+          img.src = rd.result;
+        };
+        rd.readAsDataURL(file);
+      });
+    }
+
+    /* Web Audio Music & SFX */
+    const audio = (() => {
+      let ctx = null, playing = false, timer = null, step = 0, el = null, trackUrl = null;
+      const notes = [523.25,659.25,783.99,659.25,880,783.99,659.25,587.33,493.88,587.33,659.25,587.33,523.25,392,440,523.25];
+      function ensure() {
+        if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (C) ctx = new C(); }
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(()=>{});
+        return ctx;
+      }
+      function tone(f, dur, vol, type='sine', delay=0) {
+        const c = ensure(); if (!c) return;
+        const now = c.currentTime + delay, o = c.createOscillator(), g = c.createGain();
+        o.type = type; o.frequency.setValueAtTime(f, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(vol, now + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        o.connect(g); g.connect(c.destination); o.start(now); o.stop(now + dur + 0.04);
+      }
+      function syncUI() {
+        document.getElementById('music-icon').textContent = playing ? '⏸️' : '▶️';
+        document.getElementById('music-label').textContent = playing ? 'Music On' : 'Play Music';
+      }
+      return {
+        setTrack(url) {
+          const was = playing; this.stop(); trackUrl = url;
+          if (el) { el.pause(); el = null; }
+          if (url) { el = new Audio(url); el.loop = true; el.volume = 0.65; }
+          if (was) this.start();
+        },
+        start() {
+          if (playing) return; playing = true; syncUI();
+          if (el && trackUrl) { el.play().catch(()=>this.loopSynth()); return; }
+          this.loopSynth();
+        },
+        loopSynth() {
+          ensure(); if (timer) clearInterval(timer);
+          const tick = () => {
+            if (!playing) return;
+            const f = notes[step++ % notes.length];
+            tone(f, 1.1, 0.045, 'sine'); tone(f * 0.5, 1.3, 0.018, 'triangle');
+          };
+          tick(); timer = setInterval(tick, 580);
+        },
+        stop() { playing = false; if (timer) { clearInterval(timer); timer = null; } if (el) el.pause(); syncUI(); },
+        toggle() { playing ? this.stop() : this.start(); },
+        pop() { tone(587.33,0.16,0.08); tone(880,0.22,0.07,'sine',0.06); },
+        chime() { [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f,1.2,0.055,'sine',i*0.1)); },
+        celebrate() { [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,0.6,0.08,'triangle',i*0.09)); },
+        err() { tone(300,0.18,0.06); tone(240,0.25,0.06,'sine',0.11); }
+      };
+    })();
+
+    /* Ambient Hearts, Petals, Balloons, Fireworks */
+    function initAmbience() {
+      const hBox = document.getElementById('ambient-hearts');
+      const pBox = document.getElementById('ambient-petals');
+      const bBox = document.getElementById('ambient-balloons');
+      for (let i = 0; i < 14; i++) {
+        const h = document.createElement('div');
+        h.className = 'f-heart';
+        h.textContent = i % 2 ? '💖' : '❤️';
+        h.style.left = ((i * 7.2 + 2) % 95) + '%';
+        h.style.fontSize = (14 + (i % 4) * 5) + 'px';
+        h.style.opacity = 0.25 + (i % 3) * 0.14;
+        h.style.animationDuration = (8 + (i % 5) * 2.4) + 's';
+        h.style.animationDelay = (i % 6) + 's';
+        hBox.appendChild(h);
+
+        const p = document.createElement('div');
+        p.className = 'f-petal';
+        p.innerHTML = `<svg width="18" height="22" viewBox="0 0 24 28"><path d="M12 2C18 6 22 13 19 20C16 26 8 27 4 21C0 15 5 6 12 2Z" fill="${i%2?'#fb7185':'#f43f5e'}" fill-opacity="0.78"/></svg>`;
+        p.style.left = ((i * 6.8 + 4) % 96) + '%';
+        p.style.animationDuration = (7 + (i % 5) * 1.7) + 's';
+        p.style.animationDelay = (i % 7) * 0.8 + 's';
+        pBox.appendChild(p);
+      }
+      ['#f472b6','#fb7185','#c084fc','#f43f5e'].forEach((c, i) => {
+        const b = document.createElement('div');
+        b.className = 'r-balloon';
+        b.style.left = [8, 22, 78, 89][i] + '%';
+        b.style.animationDuration = (7.5 + i * 0.8) + 's';
+        b.style.animationDelay = (i * 0.9) + 's';
+        b.innerHTML = `<svg width="44" height="66" viewBox="0 0 48 72"><ellipse cx="24" cy="24" rx="18" ry="22" fill="${c}" fill-opacity="0.88"/><path d="M24 46Q28 58 22 70" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" fill="none"/></svg>`;
+        bBox.appendChild(b);
+      });
+    }
+
+    const fireworks = (() => {
+      const canvas = document.getElementById('fireworks-canvas');
+      const ctx = canvas.getContext('2d');
+      let parts = [], timer = null, raf = 0, running = false;
+      function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+      window.addEventListener('resize', resize);
+      function burst(high) {
+        const cx = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
+        const cy = Math.random() * canvas.height * 0.45 + canvas.height * 0.1;
+        const cols = ['#f472b6','#fb7185','#fde047','#c084fc','#fff'];
+        const n = high ? 38 : 24;
+        for (let i = 0; i < n; i++) {
+          const a = (Math.PI * 2 * i) / n, sp = 1.6 + Math.random() * 3.4;
+          parts.push({ x: cx, y: cy, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, alpha: 1, c: cols[i%cols.length], r: 2 + Math.random()*1.8 });
+        }
+      }
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = parts.length - 1; i >= 0; i--) {
+          const p = parts[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.vx *= 0.985; p.alpha -= 0.016;
+          if (p.alpha <= 0) { parts.splice(i, 1); continue; }
+          ctx.globalAlpha = p.alpha; ctx.fillStyle = p.c;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (running) raf = requestAnimationFrame(loop);
+      }
+      return {
+        start(high=false) {
+          resize(); canvas.classList.remove('hidden');
+          if (running) { clearInterval(timer); timer = setInterval(()=>burst(high), high?950:1550); return; }
+          running = true; burst(high);
+          timer = setInterval(()=>burst(high), high?950:1550);
+          loop();
+        },
+        stop() { running = false; clearInterval(timer); cancelAnimationFrame(raf); canvas.classList.add('hidden'); }
+      };
+    })();
+
+    function triggerHeartExplosion() {
+      const layer = document.getElementById('explosion-layer');
+      layer.innerHTML = '';
+      for (let i = 0; i < 24; i++) {
+        const s = document.createElement('span');
+        s.textContent = i % 3 === 0 ? '❤️' : i % 3 === 1 ? '💖' : '✨';
+        s.style.cssText = 'position:absolute;font-size:28px;transition:transform 1s ease-out,opacity 1s ease-out;';
+        layer.appendChild(s);
+        const ang = (i / 24) * Math.PI * 2, dist = 110 + (i % 4) * 45;
+        requestAnimationFrame(() => {
+          s.style.transform = `translate(${Math.cos(ang)*dist}px, ${Math.sin(ang)*dist}px) scale(1.2)`;
+          s.style.opacity = '0';
+        });
+      }
+      setTimeout(() => { layer.innerHTML = ''; }, 1050);
+    }
+
+    /* Navigation & Content Binding */
+    function goToPage(id) {
+      if (!unlocked && id !== 'password') return;
+      currentPage = id;
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      document.getElementById('ambient-balloons').classList.toggle('hidden', id !== 'welcome');
+      if (id === 'welcome') fireworks.start(false);
+      else if (id === 'final') { fireworks.start(true); audio.chime(); }
+      else fireworks.stop();
+
+      if (id === 'last-surprise') runLastSurpriseReveal();
+      if (id !== 'memories' && slideshowTimer) toggleSlideshow(false);
+    }
+
+    function applyConfigToDOM() {
+      document.getElementById('welcome-heading-el').textContent = appConfig.welcomeHeading;
+      document.getElementById('welcome-subtitle-el').textContent = appConfig.welcomeSubtitle;
+      document.getElementById('letter-heading-el').textContent = appConfig.loveLetterHeading;
+      document.getElementById('reasons-count-el').textContent = `Every tap reveals another reason from my heart (${appConfig.reasons.length} reasons saved)`;
+      document.getElementById('scratch-message-el').textContent = appConfig.scratchCardMessage;
+      document.getElementById('secret-msg-text').textContent = appConfig.secretHeartMessage;
+      renderWheel();
+      renderTimeline();
+      renderFinalMessage();
+    }
+
+    /* Page 1: Password */
+    document.getElementById('password-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('password-input').value.trim();
+      const err = document.getElementById('password-error');
+      if (val === appConfig.websitePassword.trim()) {
+        err.classList.add('hidden');
+        document.getElementById('unlock-btn').disabled = true;
+        triggerHeartExplosion();
+        audio.celebrate();
+        audio.start();
+        setTimeout(() => {
+          unlocked = true;
+          document.getElementById('music-toggle').classList.remove('hidden');
+          document.getElementById('main-nav').classList.remove('hidden');
+          document.getElementById('admin-shortcut').classList.add('hidden');
+          goToPage('welcome');
+        }, 1000);
+      } else {
+        audio.err();
+        err.textContent = "Oops! That's not the magic password, sweetheart! Try again. 💕";
+        err.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('start-surprise-btn').onclick = () => { audio.pop(); audio.start(); goToPage('memories'); };
+    document.getElementById('welcome-music-btn').onclick = () => audio.toggle();
+    document.getElementById('music-toggle').onclick = () => audio.toggle();
+    document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => goToPage(b.dataset.page));
+
+    /* Page 3: Photos & Slideshow & Lightbox */
+    function renderPhotos() {
+      const grid = document.getElementById('memories-grid');
+      const empty = document.getElementById('memories-empty');
+      const ssBtn = document.getElementById('slideshow-toggle-btn');
+      grid.innerHTML = '';
+      empty.classList.toggle('hidden', photos.length > 0);
+      ssBtn.classList.toggle('hidden', photos.length === 0);
+
+      photos.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'polaroid';
+        card.innerHTML = `
+          <div class="polaroid-img"><img src="${p.dataUrl}" alt="Memory" loading="lazy" /></div>
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <p class="font-script" style="font-size:1.3rem;color:#881337;text-align:left;"></p>
+            
+          </div>`;
+        card.querySelector('p').textContent = p.caption;
+        card.querySelector('.polaroid-img').onclick = () => openLightbox(idx);
+                grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('photo-upload-input').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []); if (!files.length) return;
+      const cap = document.getElementById('photo-caption-input').value.trim() || 'Forever a favourite memory with you ❤️';
+      try {
+        showToast('Uploading memories… please keep this page open.');
+        for (const f of files) await uploadSharedPhoto(f, cap);
+        document.getElementById('photo-caption-input').value = '';
+        audio.pop();
+        await refreshMedia();
+        showToast('Your memories are now shared across phones! ❤️');
+      } catch (err) { console.error(err); alert(err.message || 'Photo upload failed.'); }
+      e.target.value = '';
+    });
+
+    function toggleSlideshow(force) {
+      const turnOn = typeof force === 'boolean' ? force : !slideshowTimer;
+      const box = document.getElementById('slideshow-box');
+      const btn = document.getElementById('slideshow-toggle-btn');
+      clearInterval(slideshowTimer); slideshowTimer = null;
+      if (turnOn && photos.length) {
+        slideIndex = 0; box.classList.remove('hidden'); btn.textContent = '⏸️ Stop Slideshow';
+        const show = () => {
+          const p = photos[slideIndex % photos.length];
+          document.getElementById('slideshow-img').src = p.dataUrl;
+          document.getElementById('slideshow-caption').textContent = p.caption;
+          slideIndex++;
+        };
+        show();
+        slideshowTimer = setInterval(show, 3400);
+      } else {
+        box.classList.add('hidden'); btn.textContent = '▶️ Auto Slideshow';
+      }
+    }
+    document.getElementById('slideshow-toggle-btn').onclick = () => toggleSlideshow();
+
+    function openLightbox(idx) {
+      lightboxIdx = idx;
+      const p = photos[lightboxIdx]; if (!p) return;
+      document.getElementById('lightbox-img').src = p.dataUrl;
+      document.getElementById('lightbox-caption').textContent = p.caption;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+    document.getElementById('lightbox-close').onclick = () => document.getElementById('lightbox').classList.add('hidden');
+    document.getElementById('lightbox-prev').onclick = () => openLightbox((lightboxIdx - 1 + photos.length) % photos.length);
+    document.getElementById('lightbox-next').onclick = () => openLightbox((lightboxIdx + 1) % photos.length);
+
+    /* Page 4: Love Letter Typing */
+    function startLetterTyping() {
+      clearInterval(letterTimer);
+      const bodyEl = document.getElementById('letter-body-el');
+      const full = appConfig.loveLetterBody;
+      let len = 0; bodyEl.textContent = '';
+      letterTimer = setInterval(() => {
+        len = Math.min(len + 2, full.length);
+        bodyEl.textContent = full.slice(0, len);
+        if (len >= full.length) clearInterval(letterTimer);
+      }, 24);
+    }
+    document.getElementById('open-envelope-btn').onclick = () => {
+      audio.chime();
+      document.getElementById('envelope-view').classList.add('hidden');
+      document.getElementById('letter-view').classList.remove('hidden');
+      startLetterTyping();
+    };
+    document.getElementById('letter-replay-btn').onclick = () => {
+      const el = document.getElementById('letter-body-el');
+      if (el.textContent.length < appConfig.loveLetterBody.length) {
+        clearInterval(letterTimer); el.textContent = appConfig.loveLetterBody;
+      } else startLetterTyping();
+    };
+
+    /* Page 5: Reasons */
+    document.getElementById('reveal-reason-btn').onclick = () => {
+      if (!appConfig.reasons.length) return;
+      audio.pop();
+      reasonIdx = (reasonIdx + 1) % appConfig.reasons.length;
+      const box = document.getElementById('reason-display-box');
+      box.innerHTML = `<div style="width:100%;border-radius:16px;background:rgba(255,255,255,0.15);border:1px solid rgba(249,168,212,0.4);padding:18px;">
+        <span style="font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#fbcfe8;font-weight:700;display:block;margin-bottom:4px;">Reason #${reasonIdx + 1}</span>
+        <p class="font-serif" style="font-size:1.3rem;"></p></div>`;
+      box.querySelector('p').textContent = `“${appConfig.reasons[reasonIdx]}”`;
+    };
+
+    /* Page 6: 5 Games */
+    document.querySelectorAll('.tab-pill').forEach(btn => {
+      btn.onclick = () => {
+        audio.pop();
+        document.querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.activity-pane').forEach(p => p.classList.add('hidden'));
+        document.getElementById('act-' + btn.dataset.tab).classList.remove('hidden');
+      };
+    });
+
+    // 6.1 Scratch Card
+    const sCanvas = document.getElementById('scratch-canvas'), sCtx = sCanvas.getContext('2d');
+    let sDrawing = false, sDone = false;
+    function initScratch() {
+      sDone = false; sCanvas.style.opacity = '1'; sCanvas.style.pointerEvents = 'auto';
+      sCtx.globalCompositeOperation = 'source-over';
+      const g = sCtx.createLinearGradient(0,0,420,195);
+      g.addColorStop(0,'#f472b6'); g.addColorStop(0.5,'#ec4899'); g.addColorStop(1,'#a855f7');
+      sCtx.fillStyle = g; sCtx.fillRect(0,0,420,195);
+      sCtx.fillStyle = '#fff'; sCtx.font = 'bold 17px sans-serif'; sCtx.textAlign = 'center';
+      sCtx.fillText('✨ Scratch Here With Your Finger ✨', 210, 103);
+    }
+    function doScratch(cx, cy) {
+      const r = sCanvas.getBoundingClientRect();
+      const x = ((cx - r.left) / r.width) * 420, y = ((cy - r.top) / r.height) * 195;
+      sCtx.globalCompositeOperation = 'destination-out';
+      sCtx.beginPath(); sCtx.arc(x, y, 22, 0, Math.PI*2); sCtx.fill();
+      const d = sCtx.getImageData(0,0,420,195).data; let cleared = 0;
+      for (let i = 3; i < d.length; i += 64) if (d[i] === 0) cleared++;
+      if (cleared / (d.length / 64) > 0.45 && !sDone) {
+        sDone = true; sCanvas.style.opacity = '0'; sCanvas.style.pointerEvents = 'none'; audio.celebrate();
+      }
+    }
+    sCanvas.addEventListener('pointerdown', e => { sDrawing = true; doScratch(e.clientX, e.clientY); });
+    sCanvas.addEventListener('pointermove', e => { if (sDrawing) doScratch(e.clientX, e.clientY); });
+    window.addEventListener('pointerup', () => { sDrawing = false; });
+    document.getElementById('reset-scratch-btn').onclick = initScratch;
+
+    // 6.2 Spin Wheel
+    let wheelDeg = 0, spinning = false;
+    function renderWheel() {
+      const opts = appConfig.wheelOptions, n = opts.length, deg = 360 / n;
+      const cols = ['#ec4899','#f43f5e','#a855f7','#fb7185','#db2777','#c084fc'];
+      let svg = '<svg viewBox="0 0 200 200" width="100%" height="100%">';
+      opts.forEach((o, i) => {
+        const a1 = (i*deg - 90)*Math.PI/180, a2 = ((i+1)*deg - 90)*Math.PI/180;
+        const x1 = 100+100*Math.cos(a1), y1 = 100+100*Math.sin(a1), x2 = 100+100*Math.cos(a2), y2 = 100+100*Math.sin(a2);
+        const mid = i*deg + deg/2 - 90, label = o.length > 16 ? o.slice(0,15)+'…' : o;
+        svg += `<path d="M100 100 L${x1} ${y1} A100 100 0 ${deg>180?1:0} 1 ${x2} ${y2} Z" fill="${cols[i%cols.length]}" stroke="rgba(255,255,255,0.4)"/>`;
+        svg += `<text x="148" y="103" fill="#fff" font-size="7" font-weight="bold" text-anchor="middle" transform="rotate(${mid} 100 100)">${label.replace(/</g,'&lt;')}</text>`;
+      });
+      svg += '<circle cx="100" cy="100" r="14" fill="#fff1f2"/><text x="100" y="104" text-anchor="middle" font-size="11">❤️</text></svg>';
+      document.getElementById('wheel-spinner').innerHTML = svg;
+    }
+    document.getElementById('spin-wheel-btn').onclick = () => {
+      const opts = appConfig.wheelOptions; if (spinning || !opts.length) return;
+      spinning = true; audio.pop();
+      const resBox = document.getElementById('wheel-result'); resBox.classList.add('hidden');
+      const win = Math.floor(Math.random() * opts.length), slice = 360 / opts.length;
+      wheelDeg = wheelDeg - (wheelDeg % 360) + 1800 + (360 - (win * slice + slice / 2));
+      document.getElementById('wheel-spinner').style.transform = `rotate(${wheelDeg}deg)`;
+      setTimeout(() => {
+        spinning = false; audio.celebrate();
+        resBox.textContent = '🎉 You Won: ' + opts[win]; resBox.classList.remove('hidden');
+      }, 4100);
+    };
+
+    // 6.3 Secret Note
+    document.getElementById('secret-heart-btn').onclick = () => {
+      audio.chime();
+      document.getElementById('secret-msg-box').classList.toggle('hidden');
+    };
+
+    // 6.4 Timeline
+    function renderTimeline() {
+      const el = document.getElementById('timeline-container'); el.innerHTML = '';
+      appConfig.timeline.forEach(ev => {
+        const div = document.createElement('div'); div.className = 'timeline-item';
+        div.innerHTML = `<span class="timeline-dot">${ev.emoji || '💖'}</span>
+          <span style="font-size:11px;font-weight:700;color:#fbcfe8;text-transform:uppercase;"></span>
+          <h4 class="font-serif" style="font-size:1.1rem;margin-top:2px;"></h4>
+          <p style="font-size:0.86rem;color:rgba(255,228,240,0.86);margin-top:3px;"></p>`;
+        div.querySelector('span:nth-child(2)').textContent = ev.date;
+        div.querySelector('h4').textContent = ev.title;
+        div.querySelector('p').textContent = ev.description;
+        el.appendChild(div);
+      });
+    }
+
+    // 6.5 Virtual Cake (Mic + Tap)
+    function renderCandles() {
+      const row = document.getElementById('cake-candles-row'); row.innerHTML = '';
+      candlesLit.forEach((lit, i) => {
+        const b = document.createElement('button'); b.className = 'candle-btn'; b.setAttribute('aria-label', 'Candle ' + (i+1));
+        b.innerHTML = (lit ? '<div class="flame"></div>' : '<div style="height:21px;font-size:11px;">💨</div>') + '<div class="candle-stick"></div>';
+        b.onclick = () => {
+          if (!lit) return;
+          candlesLit[i] = false;
+          candlesLit.every(c => !c) ? audio.celebrate() : audio.pop();
+          renderCandles();
+        };
+        row.appendChild(b);
+      });
+      const done = candlesLit.every(c => !c);
+      document.getElementById('cake-status-text').textContent = done ? 'Yay!! May every single wish come true, Sayali! 💖✨' : 'Blow into your microphone OR tap the candles to blow them out!';
+      document.getElementById('relight-btn').classList.toggle('hidden', !done);
+      document.getElementById('tap-blow-btn').classList.toggle('hidden', done);
+      if (done) stopMic();
+    }
+    function stopMic() {
+      cancelAnimationFrame(micRaf);
+      if (micStream) { micStream.getTracks().forEach(t=>t.stop()); micStream = null; }
+      document.getElementById('mic-blow-btn').textContent = '🎤 Blow With Microphone';
+    }
+    document.getElementById('tap-blow-btn').onclick = () => { candlesLit = [false,false,false,false,false]; audio.celebrate(); renderCandles(); };
+    document.getElementById('relight-btn').onclick = () => { candlesLit = [true,true,true,true,true]; audio.pop(); renderCandles(); };
+    document.getElementById('mic-blow-btn').onclick = async () => {
+      if (micStream) { stopMic(); return; }
+      document.getElementById('mic-error-text').textContent = '';
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const C = window.AudioContext || window.webkitAudioContext, ac = new C();
+        const src = ac.createMediaStreamSource(micStream), an = ac.createAnalyser();
+        an.fftSize = 256; src.connect(an);
+        const buf = new Uint8Array(an.frequencyBinCount); let cd = 0;
+        const listen = () => {
+          an.getByteFrequencyData(buf);
+          const avg = buf.reduce((a,b)=>a+b,0) / buf.length;
+          document.getElementById('mic-blow-btn').textContent = `🎤 Listening (${Math.min(100,Math.round(avg))}%)`;
+          if (avg > 45 && cd <= 0) {
+            const idx = candlesLit.findIndex(Boolean);
+            if (idx !== -1) { candlesLit[idx] = false; candlesLit.every(c=>!c)?audio.celebrate():audio.pop(); renderCandles(); cd = 18; }
+          }
+          if (cd > 0) cd--;
+          if (micStream) micRaf = requestAnimationFrame(listen);
+        };
+        listen();
+      } catch {
+        document.getElementById('mic-error-text').textContent = 'Microphone blocked or unavailable. Just tap the candles or "Tap To Blow All Candles" button!';
+      }
+    };
+
+    /* Page 7: One Last Surprise */
+    function runLastSurpriseReveal() {
+      clearInterval(lastSurpriseTimer);
+      audio.chime();
+      const lines = appConfig.lastSurpriseMessage.split('\n').map(s=>s.trim()).filter(Boolean);
+      const container = document.getElementById('last-surprise-lines');
+      const callout = document.getElementById('bed-callout-box');
+      const revBtn = document.getElementById('reveal-all-last-btn');
+      const nextBtn = document.getElementById('to-final-btn');
+      container.innerHTML = ''; callout.classList.add('hidden'); nextBtn.classList.add('hidden'); revBtn.classList.remove('hidden');
+
+      let shown = 0;
+      const addLine = () => {
+        if (shown >= lines.length) {
+          clearInterval(lastSurpriseTimer);
+          revBtn.classList.add('hidden'); nextBtn.classList.remove('hidden');
+          return;
+        }
+        const text = lines[shown], p = document.createElement('p');
+        p.textContent = text;
+        p.style.animation = 'fadeIn 0.55s ease';
+        if (shown === 0) p.style.cssText += 'font-family:Playfair Display,serif;font-size:1.6rem;font-weight:700;color:#fbcfe8;';
+        else if (text.toUpperCase().includes('UNDER THE BED')) p.style.cssText += 'font-family:Playfair Display,serif;font-size:1.3rem;font-weight:700;color:#fde68a;';
+        else p.style.cssText += 'font-size:1.05rem;color:rgba(255,255,255,0.95);';
+        container.appendChild(p);
+        shown++;
+        if (shown >= Math.min(5, lines.length)) callout.classList.remove('hidden');
+        if (shown >= lines.length) {
+          clearInterval(lastSurpriseTimer); revBtn.classList.add('hidden'); nextBtn.classList.remove('hidden');
+        }
+      };
+      addLine();
+      lastSurpriseTimer = setInterval(() => { audio.pop(); addLine(); }, 1500);
+      revBtn.onclick = () => { while (shown < lines.length) addLine(); audio.chime(); };
+    }
+
+    /* Page 8: Final Message */
+    function renderFinalMessage() {
+      const box = document.getElementById('final-message-paragraphs'); box.innerHTML = '';
+      const paras = appConfig.finalMessageBody.split('\n\n').map(s=>s.trim()).filter(Boolean);
+      paras.forEach((txt, i) => {
+        const p = document.createElement('p'); p.textContent = txt;
+        p.className = 'font-serif';
+        p.style.whiteSpace = 'pre-line';
+        if (i === paras.length - 1) { p.classList.add('text-glow'); p.style.cssText += 'font-size:clamp(1.5rem,5vw,2.2rem);font-weight:700;color:#fde68a;padding-top:8px;'; }
+        else p.style.cssText += 'font-size:clamp(1.05rem,3vw,1.25rem);color:rgba(255,255,255,0.95);';
+        box.appendChild(p);
+      });
+    }
+
+    /* Admin Panel */
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+    function openAdmin() {
+      document.getElementById('experience-view').classList.add('hidden');
+      document.getElementById('admin-shortcut').classList.add('hidden');
+      document.getElementById('admin-view').classList.remove('hidden');
+      const hasHash = Boolean(localStorage.getItem(ADMIN_HASH_KEY));
+      document.getElementById('admin-auth-title').textContent = hasHash ? 'Admin Panel Login' : 'First-Time Admin Setup';
+      document.getElementById('admin-auth-desc').textContent = hasHash ? 'Enter your admin passphrase.' : 'Create a private admin passphrase (stored as a SHA-256 hash in this browser).';
+      document.getElementById('admin-pass-confirm').classList.toggle('hidden', hasHash);
+    }
+    function closeAdmin() {
+      document.getElementById('admin-view').classList.add('hidden');
+      document.getElementById('experience-view').classList.remove('hidden');
+      if (!unlocked) document.getElementById('admin-shortcut').classList.remove('hidden');
+      window.location.hash = '';
+    }
+    document.getElementById('admin-shortcut').onclick = openAdmin;
+    document.getElementById('exit-admin-auth').onclick = closeAdmin;
+    document.getElementById('admin-preview-btn').onclick = closeAdmin;
+
+    document.getElementById('admin-auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const p1 = document.getElementById('admin-pass-input').value;
+      const p2 = document.getElementById('admin-pass-confirm').value;
+      const err = document.getElementById('admin-auth-err');
+      const stored = localStorage.getItem(ADMIN_HASH_KEY);
+      if (!stored) {
+        if (p1.length < 4) { err.textContent = 'Passphrase must be at least 4 characters.'; return; }
+        if (p1 !== p2) { err.textContent = 'Passphrases do not match.'; return; }
+        localStorage.setItem(ADMIN_HASH_KEY, await sha256(p1));
+      } else {
+        if ((await sha256(p1)) !== stored) { err.textContent = 'Incorrect passphrase.'; return; }
+      }
+      err.textContent = '';
+      document.getElementById('admin-auth-box').classList.add('hidden');
+      document.getElementById('admin-dashboard').classList.remove('hidden');
+      populateAdminFields();
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('admin-toast'); t.textContent = msg; t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function populateAdminFields() {
+      document.getElementById('adm-site-pass').value = appConfig.websitePassword;
+      document.getElementById('adm-welcome-head').value = appConfig.welcomeHeading;
+      document.getElementById('adm-welcome-sub').value = appConfig.welcomeSubtitle;
+      document.getElementById('adm-letter-head').value = appConfig.loveLetterHeading;
+      document.getElementById('adm-letter-body').value = appConfig.loveLetterBody;
+      document.getElementById('adm-last-msg').value = appConfig.lastSurpriseMessage;
+      document.getElementById('adm-final-msg').value = appConfig.finalMessageBody;
+      document.getElementById('adm-reasons').value = appConfig.reasons.join('\n');
+      document.getElementById('adm-scratch').value = appConfig.scratchCardMessage;
+      document.getElementById('adm-secret').value = appConfig.secretHeartMessage;
+      document.getElementById('adm-wheel').value = appConfig.wheelOptions.join('\n');
+      document.getElementById('adm-timeline').value = JSON.stringify(appConfig.timeline, null, 2);
+      document.getElementById('adm-audio-status').textContent = 'Current track: ' + (customAudio ? customAudio.name : 'Built-in Romantic Music Box');
+      renderAdminPhotos();
+    }
+
+    function renderAdminPhotos() {
+      const box = document.getElementById('admin-photos-list'); box.innerHTML = '';
+      photos.forEach(p => {
+        const d = document.createElement('div');
+        d.style.cssText = 'background:#1e293b;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;';
+        const img = document.createElement('img'); img.src = p.dataUrl; img.alt = 'Shared memory';
+        img.style.cssText = 'width:100%;height:140px;object-fit:cover;border-radius:8px;';
+        const cap = document.createElement('p'); cap.textContent = p.caption || ''; cap.style.cssText = 'font-size:0.82rem;color:#fff;';
+        d.append(img, cap); box.appendChild(d);
+      });
+    }
+
+    document.getElementById('admin-photo-upload').addEventListener('change', async (e) => {
+      try {
+        const files = Array.from(e.target.files || []);
+        for (const f of files) await uploadSharedPhoto(f, 'Sweet memory ❤️');
+        await refreshMedia(); showToast('Photos uploaded and shared online! ❤️');
+      } catch (err) { console.error(err); alert(err.message || 'Photo upload failed.'); }
+      e.target.value = '';
+    });
+
+    document.getElementById('admin-save-btn').onclick = () => {
+      try {
+        const tl = JSON.parse(document.getElementById('adm-timeline').value);
+        appConfig = {
+          ...appConfig,
+          websitePassword: document.getElementById('adm-site-pass').value.trim() || '0701',
+          welcomeHeading: document.getElementById('adm-welcome-head').value,
+          welcomeSubtitle: document.getElementById('adm-welcome-sub').value,
+          loveLetterHeading: document.getElementById('adm-letter-head').value,
+          loveLetterBody: document.getElementById('adm-letter-body').value,
+          lastSurpriseMessage: document.getElementById('adm-last-msg').value,
+          finalMessageBody: document.getElementById('adm-final-msg').value,
+          reasons: document.getElementById('adm-reasons').value.split('\n').map(s=>s.trim()).filter(Boolean),
+          scratchCardMessage: document.getElementById('adm-scratch').value,
+          secretHeartMessage: document.getElementById('adm-secret').value,
+          wheelOptions: document.getElementById('adm-wheel').value.split('\n').map(s=>s.trim()).filter(Boolean),
+          timeline: Array.isArray(tl) && tl.length ? tl : appConfig.timeline
+        };
+        saveConfig(appConfig); applyConfigToDOM(); showToast('All changes saved locally!');
+      } catch { showToast('Invalid Timeline JSON format.'); }
+    };
+
+    document.getElementById('adm-audio-upload').addEventListener('change', async (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const rd = new FileReader();
+      rd.onload = async () => {
+        await dbSaveAudio({ name: f.name, dataUrl: rd.result });
+        await refreshMedia(); populateAdminFields(); showToast('Custom music saved!');
+      };
+      rd.readAsDataURL(f); e.target.value = '';
+    });
+    document.getElementById('adm-audio-reset').onclick = async () => { await dbDeleteAudio(); await refreshMedia(); populateAdminFields(); showToast('Reverted to default melody.'); };
+
+    document.getElementById('adm-export-btn').onclick = () => {
+      const blob = new Blob([JSON.stringify({ version: 1, config: appConfig, photos, customAudio }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = 'forever-with-sayali-backup.json'; a.click(); URL.revokeObjectURL(a.href);
+    };
+    document.getElementById('adm-import-input').addEventListener('change', async (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      try {
+        const data = JSON.parse(await f.text());
+        if (!data.config) throw 0;
+        appConfig = { ...structuredClone(DEFAULT_CONFIG), ...data.config };
+        saveConfig(appConfig);
+        await dbClearPhotos();
+        for (const p of (data.photos || [])) await dbPutPhoto(p);
+        if (data.customAudio?.dataUrl) await dbSaveAudio(data.customAudio); else await dbDeleteAudio();
+        await refreshMedia(); applyConfigToDOM(); populateAdminFields(); showToast('Backup restored!');
+      } catch { showToast('Invalid backup file.'); }
+      e.target.value = '';
+    });
+
+    document.getElementById('adm-update-pass-btn').onclick = async () => {
+      const np = document.getElementById('adm-new-pass').value;
+      if (np.length < 4) { showToast('Passphrase must be at least 4 characters.'); return; }
+      localStorage.setItem(ADMIN_HASH_KEY, await sha256(np));
+      document.getElementById('adm-new-pass').value = '';
+      showToast('Admin passphrase updated!');
+    };
+
+    /* Boot */
+    async function refreshMedia() {
+      try { photos = await getSharedPhotos(); } catch (err) { console.error(err); photos = []; }
+      customAudio = await dbGetAudio();
+      audio.setTrack(customAudio ? customAudio.dataUrl : null);
+      renderPhotos();
+      if (!document.getElementById('admin-dashboard').classList.contains('hidden')) renderAdminPhotos();
+    }
+
+    (async () => {
+      initAmbience();
+      applyConfigToDOM();
+      initScratch();
+      renderCandles();
+      await refreshMedia();
+      if (window.location.hash === '#admin' || window.location.hash === '#/admin') openAdmin();
+      setTimeout(() => document.getElementById('loading-screen').classList.add('fade-out'), 750);
+    })();
+  </script>
+</body>
+</html>
